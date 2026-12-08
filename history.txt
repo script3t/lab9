@@ -1,0 +1,37 @@
+gh auth status
+gh repo view script3t/lab9
+gh repo create lab9 --public --clone
+cd ~/lab9
+git remote -v
+git branch -M main
+gh label create EPIC --color 5319E7 --description "Epic issue" --repo script3t/lab9
+gh issue list --repo script3t/lab9
+nano validate-data.sh
+bash validate-data.sh Alice 1234567890
+bash validate-data.sh Oreoluwa 12345
+bash validate-data.sh AlexandriaLongName 12345678901
+chmod +x validate-data.sh
+./validate-data.sh Alice 1234567890
+mkdir -p .github/workflows
+nano .github/workflows/basictests.yml
+cat .github/workflows/basictests.yml
+git add validate-data.sh .github/workflows/basictests.yml
+git commit -m "Add validation script and basic tests workflow"
+git push -u origin main
+gh run list --repo script3t/lab9
+gh issue list --repo script3t/lab9
+gh project create --owner script3t --title lab9
+git switch -c test
+nano validate-data.sh
+grep 'if \[\[' validate-data.sh
+./validate-data.sh AlexandriaLongName 1234567890
+git add validate-data.sh
+git commit -m "Increase maximum name length to 20"
+git push -u origin main test
+nano .github/workflows/basictests.yml
+grep -A 3 'branches:' .github/workflows/basictests.yml
+git add .github/workflows/basictests.yml
+git commit -m "Run basic tests on main and test branches"
+git push origin test
+gh run list --repo script3t/lab9 --branch test
+gh run view 48180411181 --repo script3t/lab9 --log
